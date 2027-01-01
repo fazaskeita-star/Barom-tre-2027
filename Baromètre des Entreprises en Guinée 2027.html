@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baromètre des Entreprises en Guinée 2027</title>
+    
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Polices Google Fonts : Inter et Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icônes Font Awesome pour des visuels nets -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Configuration personnalisée de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        amberGold: '#D97706',
+                        emeraldGreen: '#059669',
+                        lightBg: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles additionnels pour les animations fluides */
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        
+        /* Transition douce pour l'accordéon FAQ */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out, padding 0.35s ease-out;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Animation d'apparition des cartes lors du filtrage */
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Effet de fond subtil sur le Hero */
+        .hero-pattern {
+            background-color: #0F172A;
+            background-image: radial-gradient(rgba(217, 119, 6, 0.15) 1px, transparent 1px),
+                              radial-gradient(rgba(5, 150, 105, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amberGold selection:text-white">
+
+    <!-- 1. Barre de navigation fixe -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#accueil" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amberGold to-emeraldGreen flex items-center justify-center text-white font-display font-bold text-xl shadow-md group-hover:scale-105 transition-transform">
+                        G
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-white text-lg leading-tight tracking-tight">Baromètre <span class="text-amberGold">2027</span></span>
+                        <span class="text-xs text-slate-400 font-medium tracking-wider uppercase">Entreprises Guinée</span>
+                    </div>
+                </a>
+
+                <!-- Navigation Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#kpis" class="text-sm font-medium text-slate-300 hover:text-amberGold transition-colors">Chiffres Clés</a>
+                    <a href="#defis" class="text-sm font-medium text-slate-300 hover:text-amberGold transition-colors">Les 5 Défis</a>
+                    <a href="#solutions" class="text-sm font-medium text-slate-300 hover:text-amberGold transition-colors">Opportunités</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-300 hover:text-amberGold transition-colors">FAQ</a>
+                    <a href="#newsletter" class="px-5 py-2.5 rounded-lg bg-amberGold hover:bg-amber-600 text-white text-sm font-semibold transition-all shadow-md hover:shadow-amber-500/20">
+                        S'abonner
+                    </a>
+                </nav>
+
+                <!-- Bouton Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy border-b border-slate-800 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#kpis" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amberGold">Chiffres Clés</a>
+            <a href="#defis" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amberGold">Les 5 Défis</a>
+            <a href="#solutions" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amberGold">Opportunités & Leviers</a>
+            <a href="#faq" class="mobile-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amberGold">FAQ</a>
+            <a href="#newsletter" class="mobile-link block px-4 py-3 mt-2 rounded-lg text-center bg-amberGold text-white font-semibold">S'abonner à la veille</a>
+        </div>
+    </header>
+
+    <!-- 2. Section Hero -->
+    <section id="accueil" class="hero-pattern pt-32 pb-20 md:pt-40 md:pb-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <!-- Éléments décoratifs en arrière-plan -->
+        <div class="absolute top-20 right-0 w-72 h-72 bg-emeraldGreen/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-80 h-80 bg-amberGold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <!-- Badge d'actualité -->
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-amberGold text-xs sm:text-sm font-semibold mb-8 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emeraldGreen animate-pulse"></span>
+                <span>Édition Spéciale • Conakry, Janvier 2027</span>
+            </div>
+
+            <!-- Titre H1 -->
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight mb-6">
+                Baromètre des Entreprises en Guinée 2027 : 
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amberGold to-emerald-400">
+                    Comprendre les Défis & Saisir les Opportunités
+                </span>
+            </h1>
+
+            <!-- Sous-titre -->
+            <p class="text-base sm:text-lg lg:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed mb-10">
+                Pénurie de devises, déficit énergétique, réformes fiscales et projet Simandou : tout ce que les opérateurs économiques, investisseurs et PME doivent savoir pour naviguer avec succès en 2027.
+            </p>
+
+            <!-- Boutons CTA -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#defis" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-amberGold hover:bg-amber-600 text-white font-semibold text-base transition-all shadow-lg hover:shadow-amber-500/30 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    Explorer l'analyse
+                </a>
+                <a href="#solutions" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-base transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rocket text-emerald-400"></i>
+                    Voir les opportunités
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Tableau de bord des 4 chiffres clés (KPIs) -->
+    <section id="kpis" class="py-12 md:py-16 px-4 sm:px-6 lg:px-8 -mt-12 relative z-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- KPI 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 hover:border-amberGold/40 transition-all hover:-translate-y-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-arrow-trend-down"></i>
+                        </span>
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-red-50 text-red-700">Alerte PME</span>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-navy mb-2">
+                        <span class="counter" data-target="79.8" data-decimals="1">0</span> %
+                    </div>
+                    <p class="text-sm text-slate-600 leading-snug">
+                        Taux de mortalité des entreprises individuelles récentes (données APIP).
+                    </p>
+                </div>
+
+                <!-- KPI 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 hover:border-amberGold/40 transition-all hover:-translate-y-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-12 h-12 rounded-xl bg-amber-50 text-amberGold flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-scale-unbalanced-flip"></i>
+                        </span>
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-800">Macroéconomie</span>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-navy mb-2">
+                        +<span class="counter" data-target="16024" data-decimals="0">0</span> <span class="text-xl font-bold text-slate-500">Mrd</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-snug">
+                        Déficit budgétaire 2027 (GNF), créant un risque d'éviction sur le crédit bancaire.
+                    </p>
+                </div>
+
+                <!-- KPI 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 hover:border-amberGold/40 transition-all hover:-translate-y-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-bolt"></i>
+                        </span>
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">Énergie</span>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-navy mb-2">
+                        <span class="counter" data-target="5000" data-decimals="0">0</span> <span class="text-xl font-bold text-slate-500">Mrd</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-snug">
+                        Subventions prévues par l'État en 2027 (GNF) pour maintenir EDG à flot.
+                    </p>
+                </div>
+
+                <!-- KPI 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 hover:border-emeraldGreen/50 transition-all hover:-translate-y-1">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-12 h-12 rounded-xl bg-emerald-50 text-emeraldGreen flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-gem"></i>
+                        </span>
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emeraldGreen">Opportunité</span>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-navy mb-2">
+                        <span class="counter" data-target="112" data-decimals="0">0</span>+ <span class="text-xl font-bold text-slate-500">réf.</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-snug">
+                        Produits recherchés localement par le projet Simandou (sous-traitance).
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Les 5 Grands Défis des Entreprises avec Filtre Interactif -->
+    <section id="defis" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-amberGold font-bold text-sm uppercase tracking-wider">Diagnostic Économique</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy mt-2 mb-4">
+                Les 5 Grands Défis des Entreprises
+            </h2>
+            <p class="text-slate-600 text-base sm:text-lg">
+                Filtrez par thématique pour analyser précisément les obstacles opérationnels, financiers et réglementaires auxquels font face les acteurs économiques en Guinée.
+            </p>
+        </div>
+
+        <!-- Boutons de Filtre Interactif -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="filter-container">
+            <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-navy text-white shadow-md">
+                Tous (5)
+            </button>
+            <button data-filter="finance" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-navy hover:text-navy">
+                <i class="fa-solid fa-coins mr-1.5 text-amberGold"></i> Finance
+            </button>
+            <button data-filter="energie" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-navy hover:text-navy">
+                <i class="fa-solid fa-bolt mr-1.5 text-blue-600"></i> Énergie
+            </button>
+            <button data-filter="fiscalite" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-navy hover:text-navy">
+                <i class="fa-solid fa-file-invoice-dollar mr-1.5 text-red-500"></i> Fiscalité
+            </button>
+            <button data-filter="reglementation" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-navy hover:text-navy">
+                <i class="fa-solid fa-scale-balanced mr-1.5 text-emeraldGreen"></i> Réglementation
+            </button>
+        </div>
+
+        <!-- Grille des Cartes de Défis -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="challenges-grid">
+
+            <!-- Défi 1 : Crise de liquidité en dollars -->
+            <article data-category="finance" class="challenge-card bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                <div class="flex items-center justify-between mb-5">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-50 text-amber-800 border border-amber-200">
+                        Finance
+                    </span>
+                    <span class="text-xs font-semibold text-red-600 flex items-center gap-1">
+                        <i class="fa-solid fa-circle text-[8px]"></i> Risque Critique
+                    </span>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-navy text-amberGold flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-dollar-sign"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-navy mb-3">
+                    Crise de liquidité en dollars (USD)
+                </h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+                    Raréfaction critique du dollar sur le marché bancaire et parallèle, compliquant le paiement des fournisseurs internationaux et l'approvisionnement en denrées.
+                </p>
+                <div class="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+                    <p><strong class="text-navy">Causes :</strong> Fermeture de sites d'orpaillage à Siguiri et restriction des interventions BCRG / FMI.</p>
+                    <p><strong class="text-navy">Pression :</strong> Forte demande saisonnière (Ramadan et préparatifs du Hajj).</p>
+                </div>
+            </article>
+
+            <!-- Défi 2 : Déficit énergétique -->
+            <article data-category="energie" class="challenge-card bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                <div class="flex items-center justify-between mb-5">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-blue-50 text-blue-700 border border-blue-200">
+                        Énergie
+                    </span>
+                    <span class="text-xs font-semibold text-amberGold flex items-center gap-1">
+                        <i class="fa-solid fa-circle text-[8px]"></i> Impact Élevé
+                    </span>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-navy text-blue-400 flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-plug-circle-exclamation"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-navy mb-3">
+                    Déficit énergétique et coût de l'électricité
+                </h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+                    L'instabilité chronique de la fourniture d'électricité par EDG et le manque d'infrastructures de transport freinent fortement l'industrialisation et la productivité.
+                </p>
+                <div class="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+                    <p><strong class="text-navy">Conséquence :</strong> Surcoût majeur dû au carburant et à la maintenance des groupes électrogènes.</p>
+                </div>
+            </article>
+
+            <!-- Défi 3 : Pression fiscale -->
+            <article data-category="fiscalite" class="challenge-card bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                <div class="flex items-center justify-between mb-5">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-red-50 text-red-700 border border-red-200">
+                        Fiscalité
+                    </span>
+                    <span class="text-xs font-semibold text-amberGold flex items-center gap-1">
+                        <i class="fa-solid fa-circle text-[8px]"></i> Vigilance
+                    </span>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-navy text-red-400 flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-landmark"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-navy mb-3">
+                    Pression fiscale et risque sur le crédit
+                </h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+                    Objectif gouvernemental de porter la pression fiscale à <strong>15 % en 2027</strong>, accompagné d'un débat sur un droit d'enregistrement de 2 % sur les contrats privés.
+                </p>
+                <div class="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+                    <p><strong class="text-navy">Effet d'éviction :</strong> Le fort déficit budgétaire peut réduire la capacité des banques à prêter au privé.</p>
+                </div>
+            </article>
+
+            <!-- Défi 4 : Accès difficile au financement -->
+            <article data-category="finance" class="challenge-card bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                <div class="flex items-center justify-between mb-5">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-50 text-amber-800 border border-amber-200">
+                        Finance
+                    </span>
+                    <span class="text-xs font-semibold text-emeraldGreen flex items-center gap-1">
+                        <i class="fa-solid fa-circle text-[8px]"></i> Pistes 2027
+                    </span>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-navy text-emerald-400 flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-navy mb-3">
+                    Accès difficile au financement pour les PME
+                </h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+                    Les banques commerciales exigent des garanties lourdes et des taux élevés, freinant la trésorerie et la croissance des jeunes entreprises locales.
+                </p>
+                <div class="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+                    <p><strong class="text-navy">Soutiens :</strong> Enveloppe demandée de <strong>88 Mrd GNF</strong> pour le Fonds de Garantie et projet <strong>SFI (5M €)</strong>.</p>
+                </div>
+            </article>
+
+            <!-- Défi 5 : Contraintes logistiques et réglementaires -->
+            <article data-category="reglementation" class="challenge-card bg-white rounded-2xl p-7 border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                <div class="flex items-center justify-between mb-5">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-50 text-emeraldGreen border border-emerald-200">
+                        Réglementation
+                    </span>
+                    <span class="text-xs font-semibold text-navy flex items-center gap-1">
+                        <i class="fa-solid fa-circle text-[8px]"></i> Conformité
+                    </span>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-navy text-emeraldGreen flex items-center justify-center text-xl mb-5">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-navy mb-3">
+                    Contraintes logistiques et réglementaires
+                </h3>
+                <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
+                    Le coût élevé du transport et l'état des infrastructures ralentissent les échanges commerciaux, tandis que les contrôles administratifs se durcissent.
+                </p>
+                <div class="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+                    <p><strong class="text-navy">Règle 2027 :</strong> Application stricte de la saisie des produits commercialisés sans autorisation.</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 5. Leviers d'Avenir & Solutions -->
+    <section id="solutions" class="py-16 md:py-24 bg-navy text-white px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-emerald-400 font-bold text-sm uppercase tracking-wider">Perspectives & Action</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2 mb-4">
+                    Leviers d'Avenir & Solutions Pratiques
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    Comment transformer les contraintes de 2027 en avantages compétitifs pour pérenniser votre activité en Guinée.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Carte 1 : Simandou -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-8 hover:border-emeraldGreen transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-emeraldGreen/20 text-emerald-400 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-industry"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">
+                        Sous-traitance Simandou
+                    </h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Le méga-projet recherche activement des fournisseurs locaux pour plus de <strong>112 références</strong> de produits. Mettez vos entreprises en conformité fiscale et qualité pour capter ces appels d'offres majeurs.
+                    </p>
+                </div>
+
+                <!-- Carte 2 : États Généraux -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-8 hover:border-amberGold transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amberGold/20 text-amberGold flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">
+                        Réformes des États Généraux
+                    </h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Suivez attentivement la modernisation du Code des investissements et du cadre juridique engagée depuis fin 2026 pour mieux protéger et accompagner la survie des entreprises locales.
+                    </p>
+                </div>
+
+                <!-- Carte 3 : Conseils pratiques -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-8 hover:border-blue-400 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">
+                        Conseils de Résilience
+                    </h3>
+                    <ul class="text-slate-300 text-sm space-y-2.5">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                            <span>Diversifier les devises et anticiper les commandes avant les pics saisonniers.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                            <span>Optimiser la gestion de trésorerie pour limiter le recours au crédit court terme.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                            <span>Investir dans le <strong>solaire hybride</strong> pour sécuriser l'autonomie énergétique.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Foire Aux Questions (FAQ) avec Accordéon -->
+    <section id="faq" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-amberGold font-bold text-sm uppercase tracking-wider">Questions Fréquentes</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-navy mt-2 mb-4">
+                Foire Aux Questions (FAQ)
+            </h2>
+            <p class="text-slate-600">
+                Les réponses rapides aux interrogations les plus posées par les dirigeants en 2027.
+            </p>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Question 1 -->
+            <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                    <span class="font-display font-semibold text-navy text-base sm:text-lg">
+                        Pourquoi y a-t-il une pénurie de dollars en Guinée en 2027 ?
+                    </span>
+                    <i class="fa-solid fa-chevron-down faq-icon text-amberGold transition-transform duration-300 flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-6">
+                    <p class="text-slate-600 text-sm sm:text-base pb-5 leading-relaxed">
+                        Cette raréfaction s'explique par la combinaison de trois facteurs : la fermeture de plusieurs sites d'orpaillage en Haute-Guinée (notamment à Siguiri) qui fournissaient des devises, la limitation des interventions de la BCRG pour soutenir artificiellement le franc guinéen (recommandation du FMI), et la hausse saisonnière des importations liées au Ramadan et au Hajj.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                    <span class="font-display font-semibold text-navy text-base sm:text-lg">
+                        Quelles sont les aides disponibles pour une PME en difficulté ?
+                    </span>
+                    <i class="fa-solid fa-chevron-down faq-icon text-amberGold transition-transform duration-300 flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-6">
+                    <p class="text-slate-600 text-sm sm:text-base pb-5 leading-relaxed">
+                        Dans le cadre du budget 2027, l'État sollicite une enveloppe complémentaire de 88 milliards GNF pour renforcer des dispositifs tels que le Fonds de Garantie des Prêts aux Entreprises. En parallèle, la Société Financière Internationale (SFI) envisage d'investir jusqu'à 5 millions d'euros dans un fonds dédié spécifiquement aux PME guinéennes.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <button class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                    <span class="font-display font-semibold text-navy text-base sm:text-lg">
+                        Comment profiter des opportunités du projet Simandou ?
+                    </span>
+                    <i class="fa-solid fa-chevron-down faq-icon text-amberGold transition-transform duration-300 flex-shrink-0"></i>
+                </button>
+                <div class="faq-answer px-6">
+                    <p class="text-slate-600 text-sm sm:text-base pb-5 leading-relaxed">
+                        Les entreprises locales doivent structurer leur gestion (comptabilité transparente, immatriculation à jour, quitus fiscal et normes de qualité/sécurité) afin de répondre aux appels d'offres locaux. La CTG et les partenaires du projet recherchent en priorité des fournisseurs fiables en Guinée pour plus de 112 références de biens et services.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Pied de page (Footer) avec Newsletter -->
+    <footer id="newsletter" class="bg-navy text-slate-300 pt-16 pb-10 px-4 sm:px-6 lg:px-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                
+                <!-- À propos -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amberGold to-emeraldGreen flex items-center justify-center text-white font-display font-bold text-lg">
+                            G
+                        </div>
+                        <span class="font-display font-bold text-white text-xl">Baromètre <span class="text-amberGold">2027</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+                        Plateforme d'information et de synthèse dédiée à l'environnement des affaires, aux réformes économiques et aux opportunités entrepreneuriales en République de Guinée.
+                    </p>
+                    <div class="pt-2 text-xs text-slate-400">
+                        <strong class="text-slate-200">Sources :</strong> APIP Guinée, Loi de finances 2027, Actualité économique nationale (Janvier 2027).
+                    </div>
+                </div>
+
+                <!-- Liens rapides -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-display font-semibold text-white text-base mb-4">Navigation</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#accueil" class="hover:text-amberGold transition-colors">Accueil</a></li>
+                        <li><a href="#kpis" class="hover:text-amberGold transition-colors">Chiffres Clés</a></li>
+                        <li><a href="#defis" class="hover:text-amberGold transition-colors">Les 5 Grands Défis</a></li>
+                        <li><a href="#solutions" class="hover:text-amberGold transition-colors">Leviers & Solutions</a></li>
+                        <li><a href="#faq" class="hover:text-amberGold transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Formulaire Newsletter -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="font-display font-semibold text-white text-base">Restez informé</h4>
+                    <p class="text-sm text-slate-400">
+                        Recevez chaque mois la synthèse des indicateurs clés et des opportunités d'appels d'offres en Guinée.
+                    </p>
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2">
+                        <input 
+                            type="email" 
+                            id="newsletter-email"
+                            required 
+                            placeholder="Votre adresse e-mail" 
+                            class="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-amberGold transition-colors"
+                        >
+                        <button 
+                            type="submit" 
+                            class="px-5 py-3 rounded-lg bg-emeraldGreen hover:bg-emerald-600 text-white font-semibold text-sm transition-colors whitespace-nowrap shadow-md"
+                        >
+                            S'inscrire
+                        </button>
+                    </form>
+                    <p id="newsletter-feedback" class="hidden text-xs font-medium text-emerald-400 mt-2">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Merci ! Votre inscription a bien été enregistrée.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2027 Baromètre des Entreprises en Guinée. Tous droits réservés.</p>
+                <p>Conakry, République de Guinée</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts JavaScript Interactifs -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Gestion du Menu Mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Animation des Compteurs (KPIs) au défilement
+            const counters = document.querySelectorAll('.counter');
+            let countersStarted = false;
+
+            const formatNumber = (num, decimals) => {
+                if (decimals > 0) {
+                    return num.toFixed(decimals).replace('.', ',');
+                }
+                return Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            };
+
+            const startCounters = () => {
+                counters.forEach(counter => {
+                    const target = parseFloat(counter.getAttribute('data-target'));
+                    const decimals = parseInt(counter.getAttribute('data-decimals'), 10);
+                    const duration = 1800; // ms
+                    const startTime = performance.now();
+
+                    const updateCounter = (currentTime) => {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        // Fonction d'assouplissement (easeOutQuart)
+                        const easedProgress = 1 - Math.pow(1 - progress, 4);
+                        const currentVal = target * easedProgress;
+
+                        counter.textContent = formatNumber(currentVal, decimals);
+
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = formatNumber(target, decimals);
+                        }
+                    };
+
+                    requestAnimationFrame(updateCounter);
+                });
+            };
+
+            const kpiSection = document.getElementById('kpis');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !countersStarted) {
+                        countersStarted = true;
+                        startCounters();
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            if (kpiSection) {
+                observer.observe(kpiSection);
+            }
+
+            // 3. Filtrage Interactif des 5 Grands Défis
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const challengeCards = document.querySelectorAll('.challenge-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Mise à jour du style actif des boutons
+                    filterBtns.forEach(b => {
+                        b.classList.remove('active', 'bg-navy', 'text-white', 'shadow-md');
+                        b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                    });
+                    btn.classList.add('active', 'bg-navy', 'text-white', 'shadow-md');
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    challengeCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        card.classList.remove('fade-in');
+
+                        if (filterValue === 'all' || category === filterValue) {
+                            card.style.display = 'flex';
+                            // Déclenche un léger reflow pour relancer l'animation fade-in
+                            void card.offsetWidth;
+                            card.classList.add('fade-in');
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 4. Accordéon Interactif pour la FAQ
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const toggleBtn = item.querySelector('.faq-toggle');
+                toggleBtn.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Ferme les autres éléments pour une lecture propre
+                    faqItems.forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                    });
+
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // 5. Formulaire Newsletter (Validation & Retour Visuel sans alert())
+            const newsletterForm = document.getElementById('newsletter-form');
+            const newsletterEmail = document.getElementById('newsletter-email');
+            const newsletterFeedback = document.getElementById('newsletter-feedback');
+
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (newsletterEmail.value.trim() !== '') {
+                    newsletterFeedback.classList.remove('hidden');
+                    newsletterEmail.value = '';
+                    setTimeout(() => {
+                        newsletterFeedback.classList.add('hidden');
+                    }, 5000);
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
